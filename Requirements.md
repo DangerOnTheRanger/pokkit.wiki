@@ -27,3 +27,16 @@
 
 * Objects in the key-value store have no idea of branches - branches keep track of objects
 * Merge conflicts are handled manually by the user
+
+To clarify functionality: there are solo-branches and shared-branches.
+
+**Shared-branches**
+- When you open a checked-out file, it bugs you if the file is already checked out.You can pen in a new solo-branch, cancel, or open read-only.
+- When you open a not-checked-out file, it checks it out.
+- When you save a not-checked-out file, it blocks the request.
+- When you save a checked-out file, if it hasn't been opened or saved a little while after you saved, it saves the file, and checks it in.
+- The client has option to manually check-in, check-out, or sync (constantly download changes, but not upload writes; that goes through the "save a (not)?-checked-out file" process).
+
+**Solo-branches**
+- There is no checking-in or checking-out. When you open a file, it opens it. When you save a file it saves and uploads it.
+- The client has an option to manually sync (ensures a file is present on the fs; no need to upload writes, because that is handled by the previous bullet).
