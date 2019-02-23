@@ -13,3 +13,15 @@
 * Everything older than a user-configurable age that is no longer referenced by new commits is deleted
 * The user can also manually prune certain commits
 * Tagged commits will not be deleted unless manually pruned
+
+**Multi-user support**
+
+* Repositories are exposed via a FUSE VFS
+* File checkout is performed either manually or implicitly via the VFS
+* Attempting to checkout a file that has already been checked out raises a dialog box/warning,
+  but ultimately can be performed
+
+**Branching**
+
+* Objects in the key-value store have no idea of branches - branches keep track of objects
+* Merge conflicts are handled manually
