@@ -50,6 +50,7 @@ message FileDiff {
 
 message AmendFileOp {
     FileResource resource;
+    FileDiff diff;
 }
 message CommitData {
     oneof commit_info {
