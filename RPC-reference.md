@@ -29,7 +29,37 @@ service FileService {
     rpc GetFileUrl(FileResource) returns (FileUrl) {}
 }
 ```
-get file (takes branch and filename, returns URL to the file, not the file itself)
-new file (raw file data)
+
+## Committing
+
+```
+message FileData {
+    string data;
+}
+message AddFileOp {
+    FileResource resource;
+    FileHash hash;
+    FileData data;
+}
+message RemoveFileOp {
+    FileResource resource;
+}
+message FileDiff {
+    string diff;
+}
+
+message AmendFileOp {
+    FileResource resource;
+    
+}
+message CommitOp {
+}
+message CommitData {
+}
+service FileService {
+    rpc AddCommit(CommitData) returns (Empty) {}
+}
+```
+
 change file (single diff)
 delete file (name/path of the file)
