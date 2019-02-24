@@ -36,7 +36,7 @@ service RepositoryService {
 message BranchResource {
     string name;
     RepositoryResource repository;
-    optional BranchResource base;
+    BranchResource base;
 }
 service BranchService {
     rpc CreateBranch(BranchResource) (Empty) {}
@@ -61,15 +61,14 @@ service BranchService {
 
 # File operations
 
-## Getting a hash
+## Getting a file
 
 ```
 message FileDiff {
     string diff_url;
-    string parent_hash;
+    FileContents parent;
 }
 message FileContents {
-    string hash;
     oneof content_info {
         FileDiff diff;
         string content_url;
@@ -77,22 +76,12 @@ message FileContents {
 }
 message FileResource {
     string filename;
-    optional FileContents contents;
+    FileContents contents;
     BranchResource branch;
 }
+
 service FileService {
-    rpc GetHash(FileResource) returns (string) {}
-}
-```
-
-File hashes should be stored on the server and not computed lazily or on-demand, though clients should send a computed hash whenever they send a new commit.
-
-## Getting a file
-
-```
-service FileService {
-    rpc GetFile(FileResource) returns (FileContents) {}
-    rpc GetFileFromHash(string hash) returns (FileContents) {}
+    rpc GetFile(FileResource file, bool recursive) returns (FileContents) {}
 }
 ```
 
@@ -128,6 +117,7 @@ service FileService {
 ```
 message Directory {
     string name;
+    DirectoryListing contents;
 }
 message DirectoryListing {
     oneof entry {
@@ -136,6 +126,6 @@ message DirectoryListing {
     }
 }
 service FileService {
-    rpc ListDirectory(string path) returns (repeated DirectoryListing) {}
+    rpc ListDirectory(string path, bool recursive, bool fetch_contents) returns (repeated DirectoryListing) {}
 }
 ```
