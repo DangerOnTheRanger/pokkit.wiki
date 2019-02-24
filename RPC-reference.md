@@ -75,7 +75,8 @@ File hashes should be stored on the server and not computed lazily or on-demand,
 
 ```
 service FileService {
-    rpc GetFileUrl(FileResource) returns (string) {}
+    rpc GetFile(FileResource) returns (FileContents) {}
+    rpc GetFileFromHash(string hash) returns (FileContents) {}
 }
 ```
 
