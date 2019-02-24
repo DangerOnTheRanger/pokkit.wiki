@@ -157,8 +157,14 @@ service FileService {
 ## Adding a chain lock
 
 ```
+message LockTarget {
+    oneof target {
+        FileResource file;
+        Directory dir;
+    }
+}
 service FileService {
-    rpc AddChainLock(FileResource master, FileResource slave) returns (Empty) {}
+    rpc AddChainLock(LockTarget master, LockTarget slave) returns (Empty) {}
 }
 ```
 
@@ -166,7 +172,7 @@ service FileService {
 
 ```
 service FileService {
-   rpc RemoveChainLock(FileResource master, FileResource slave) returns (Empty) {}
+   rpc RemoveChainLock(LockTarget master, LockTarget slave) returns (Empty) {}
 }
 ```
 
@@ -174,6 +180,6 @@ service FileService {
 
 ```
 service FileService {
-   rpc ListChainLocks(FileResource) returns (repeated FileResource) {}
+   rpc ListChainLocks(LockTarget) returns (repeated LockTarget) {}
 }
 ```
