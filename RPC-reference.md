@@ -48,15 +48,24 @@ service BranchService {
 ## Getting a hash
 
 ```
+message FileDiff {
+    string diff_url;
+    string parent_hash;
+}
+message FileContents {
+    string hash;
+    oneof content_info {
+        FileDiff diff;
+        string content_url;
+    }
+}
 message FileResource {
     string filename;
+    optional FileContents contents;
     BranchResource branch;
 }
-message FileHash {
-    string hash;
-}
 service FileService {
-    rpc GetHash(FileResource) returns (FileHash) {}
+    rpc GetHash(FileResource) returns (string) {}
 }
 ```
 
@@ -65,35 +74,22 @@ File hashes should be stored on the server and not computed lazily or on-demand,
 ## Getting a file
 
 ```
-message FileUrl {
-    string url;
-}
 service FileService {
-    rpc GetFileUrl(FileResource) returns (FileUrl) {}
+    rpc GetFileUrl(FileResource) returns (string) {}
 }
 ```
 
 ## Committing
 
 ```
-message FileData {
-    string data;
-}
 message AddFileOp {
-    FileResource resource;
-    FileHash hash;
-    FileData data;
+    FileResource contents;
 }
 message RemoveFileOp {
     FileResource resource;
 }
-message FileDiff {
-    string diff;
-}
-
 message AmendFileOp {
     FileResource resource;
-    FileDiff diff;
 }
 message CommitData {
     oneof commit_info {
