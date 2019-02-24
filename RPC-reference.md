@@ -1,3 +1,49 @@
+# Repository operations
+
+## Creating a repository
+
+```
+message RepositoryResource {
+    string name;
+    string owner;
+}
+service RepositoryService {
+    rpc CreateRepository(RepositoryResource) (Empty) {}
+}
+```
+
+## Deleting a repository
+
+```
+service RepositoryService {
+    rpc DeleteRepository(RepositoryResource) (Empty) {}
+}
+```
+
+# Branch operations
+
+## Creating a branch
+
+```
+message BranchResource {
+    string name;
+    string repository;
+    string owner;
+    optional BranchResource base;
+}
+service BranchService {
+    rpc CreateBranch(BranchResource) (Empty) {}
+}
+```
+
+## Deleting a branch
+
+```
+service BranchService {
+    rpc DeleteBranch(BranchResource) (Empty) {}
+}
+```
+
 # File operations
 
 ## Getting a hash
