@@ -32,14 +32,18 @@ service RepositoryService {
 
 ## Creating a branch
 
+Tagging a branch - which is done by setting the `immutable` parameter to `true` - creates a snapshot of the
+current state of the branch that can later be referred to by the tag; in addition, these snapshots are guaranteed
+to never be collected by the janitor.
+
 ```
 message BranchResource {
     string name;
+    bool immutable;
     RepositoryResource repository;
-    BranchResource base;
 }
 service BranchService {
-    rpc CreateBranch(BranchResource) (Empty) {}
+    rpc CreateBranch(BranchResource parent, BranchResource child, bool immutable) (Empty) {}
 }
 ```
 
@@ -55,7 +59,7 @@ service BranchService {
 
 ```
 service BranchService {
-    rpc ListBranches(RepositoryResource) (repeated BranchResource) {}
+    rpc ListBranches(RepositoryResource) returns (repeated BranchResource) {}
 }
 ```
 
