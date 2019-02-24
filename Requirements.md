@@ -51,3 +51,8 @@ To clarify functionality: there are solo-branches and shared-branches.
 **Other**
 - Support tracking a specific tag. The use-case is for mixing assets with code. You could have an assets directory in git which references a specific tag of a pokkit repo.
 - Support multi-file locks. When one file is checked-out, check-out other files at the same time.
+
+**Janitor**
+- Migrates rarely accessed objects to near-line/cold-line storage.
+- Collapses histories when the intermediates are not needed.
+- "Reverses diff trees" so the newest version is stored verbatim, and the old versions are computed by diff.
