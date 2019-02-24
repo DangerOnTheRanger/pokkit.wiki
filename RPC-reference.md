@@ -183,7 +183,7 @@ service FileService {
 }
 ```
 
-### Listing chain lock slaves on a file
+## Listing chain lock slaves on a file
 
 ```
 service FileService {
