@@ -27,8 +27,7 @@ service RepositoryService {
 ```
 message BranchResource {
     string name;
-    string repository;
-    string owner;
+    RepositoryResource repository;
     optional BranchResource base;
 }
 service BranchService {
@@ -51,9 +50,7 @@ service BranchService {
 ```
 message FileResource {
     string filename;
-    string branch;
-    string repository;
-    string owner;
+    BranchResource branch;
 }
 message FileHash {
     string hash;
