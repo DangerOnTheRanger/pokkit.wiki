@@ -136,6 +136,6 @@ message DirectoryListing {
     }
 }
 service FileService {
-    rpc ListDirectory(string path) returns ()
+    rpc ListDirectory(string path) returns (repeated DirectoryListing) {}
 }
 ```
