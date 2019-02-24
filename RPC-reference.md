@@ -109,7 +109,7 @@ message CommitOp {
    repeated CommitData data;
 }
 service FileService {
-    rpc AddCommit(CommitData) returns (Empty) {}
+    rpc AddCommit(CommitOp) returns (Empty) {}
 }
 ```
 
