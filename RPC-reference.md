@@ -64,15 +64,12 @@ service BranchService {
 ## Getting a file
 
 ```
-message FileDiff {
-    string diff_url;
-    FileContents parent;
-}
 message FileContents {
     oneof content_info {
-        FileDiff diff;
+        string diff_url;
         string content_url;
     }
+    FileContents parent;
 }
 messaged LockStatus {
     bool is_locked;
