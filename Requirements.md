@@ -39,6 +39,10 @@ To clarify functionality: there are solo-branches and shared-branches.
 - When you save a checked-out file, if it hasn't been opened or saved a little while after you saved, it saves the file, and checks it in.
 - The client has option to manually check-in, check-out, or sync (constantly download changes, but not upload writes; that goes through the "save a (not)?-checked-out file" process).
 
+**Configurable parameters**
+- Timeout to auto-check-in (or disable auto-check-in)
+- Popup when files are auto-checked-in
+
 **Solo-branches**
 - There is no checking-in or checking-out. When you open a file, it opens it. When you save a file it saves and uploads it.
 - The client has an option to manually sync (ensures a file is present on the fs; no need to upload writes, because that is handled by the previous bullet).
