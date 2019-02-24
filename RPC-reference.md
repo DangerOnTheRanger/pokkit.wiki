@@ -95,9 +95,6 @@ service FileService {
 ## Committing
 
 ```
-message AddFileOp {
-    FileResource contents;
-}
 message RemoveFileOp {
     FileResource resource;
 }
@@ -106,13 +103,23 @@ message AmendFileOp {
 }
 message CommitOp {
     oneof commit_info {
-        AddFileOp add_info;
-        RemoveFileOp remove_info;
         AmendFileOp amend_info;
+        RemoveFileOp remove_info;
     }
 }
 service FileService {
     rpc AddCommit(CommitOp) returns (Empty) {}
+}
+```
+
+## Rolling back a commit
+
+This feature commits the inverse of the given commit, effectively undoing it; this is not the same as deleting a
+commit outright.
+
+```
+service FileService {
+    rpc RollbackCommit(CommitOp) returns (Empty) {}
 }
 ```
 
