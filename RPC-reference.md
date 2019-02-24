@@ -75,7 +75,7 @@ message FileContents {
     }
     FileContents parent;
 }
-messaged LockStatus {
+message LockStatus {
     bool is_locked;
     string locker;
     Timestamp time;
