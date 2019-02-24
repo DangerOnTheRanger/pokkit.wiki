@@ -29,6 +29,7 @@
 
 * Objects in the key-value store have no idea of branches - branches keep track of objects
 * Merge conflicts are handled manually by the user
+* Creating a solo-branch should be able to happen offline.
 
 To clarify functionality: there are solo-branches and shared-branches.
 
