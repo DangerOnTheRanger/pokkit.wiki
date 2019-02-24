@@ -153,3 +153,27 @@ service FileService {
     rpc IsLocked(FileResource file) returns (bool) {}
 }
 ```
+
+## Adding a chain lock
+
+```
+service FileService {
+    rpc AddChainLock(FileResource master, FileResource slave) returns (Empty) {}
+}
+```
+
+## Removing a chain lock
+
+```
+service FileService {
+   rpc RemoveChainLock(FileResource master, FileResource slave) returns (Empty) {}
+}
+```
+
+### Listing chain lock slaves on a file
+
+```
+service FileService {
+   rpc ListChainLocks(FileResource) returns (repeated FileResource) {}
+}
+```
