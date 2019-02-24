@@ -5,8 +5,10 @@
 
 **Metadata**
 
-* Key-value store
-* Everything is either a diff and a reference or the data that represents the entire object
+* Key-value store, with values being tagged unions
+* Everything is either a directory listing, or a reference to either a diff or the data that represents the entire object
+* Keys are composed of the owner, repository name, and the name of the resource in question
+* An index of all hosted repositories on the server are stored in a separate special key
 
 **Garbage collection**
 
