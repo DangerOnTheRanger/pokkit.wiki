@@ -74,8 +74,14 @@ message FileContents {
         string content_url;
     }
 }
+messaged LockStatus {
+    bool is_locked;
+    string locker;
+    Timestamp time;
+}
 message FileResource {
-    string filename;
+    repeated string path;
+    LockStatus lock_status;
     FileContents contents;
     BranchResource branch;
 }
@@ -117,6 +123,7 @@ service FileService {
 ```
 message Directory {
     string name;
+    LockStatus lock_status;
     DirectoryListing contents;
 }
 message DirectoryListing {
@@ -127,5 +134,23 @@ message DirectoryListing {
 }
 service FileService {
     rpc ListDirectory(string path, bool recursive, bool fetch_contents) returns (repeated DirectoryListing) {}
+}
+```
+
+# Locking
+
+## Setting lock status
+
+```
+service FileService {
+    rpc SetLockStatus(LockStatus status) returns (Empty) {}
+}
+```
+
+## Getting lock status
+
+```
+service FileService {
+    rpc IsLocked(FileResource file) returns (bool) {}
 }
 ```
