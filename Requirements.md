@@ -47,4 +47,6 @@ To clarify functionality: there are solo-branches and shared-branches.
 - There is no checking-in or checking-out. When you open a file, it opens it. When you save a file it saves and uploads it.
 - The client has an option to manually sync (ensures a file is present on the fs; no need to upload writes, because that is handled by the previous bullet).
 
+**Other**
 - Support tracking a specific tag. The use-case is for mixing assets with code. You could have an assets directory in git which references a specific tag of a pokkit repo.
+- Support multi-file locks. When one file is checked-out, check-out other files at the same time.
