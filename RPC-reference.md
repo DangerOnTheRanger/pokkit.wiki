@@ -34,7 +34,7 @@ service RepositoryService {
 
 Tagging a branch - which is done by setting the `immutable` parameter to `true` - creates a snapshot of the
 current state of the branch that can later be referred to by the tag; in addition, these snapshots are guaranteed
-to never be collected by the janitor.
+to never be collected by the janitor. Tags must be uniquely named among all branches in the same repository, as they are simply immutable branches themselves.
 
 ```
 message BranchResource {
