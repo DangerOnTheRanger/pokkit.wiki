@@ -130,6 +130,7 @@ message Directory {
     repeated string path;
     LockStatus lock_status;
     DirectoryListing contents;
+    BranchResource branch;
 }
 message DirectoryListing {
     oneof entry {
@@ -139,6 +140,19 @@ message DirectoryListing {
 }
 service FileService {
     rpc ListDirectory(repeated string path, bool recursive, bool fetch_contents) returns (repeated DirectoryListing) {}
+}
+```
+
+## Path validation
+
+These two methods check to make sure the path contained in the given `FileResource`/`Directory` both exist and
+make sense for their respective types, i.e, a `FileResource`'s `path` points to a file, and the `path` of a
+`Directory` points to a directory.
+
+```
+service FileService {
+    rpc ValidateFilePath(FileResource) returns (bool) {}
+    rpc ValidateDirPath(Directory) returns (bool) {}
 }
 ```
 
