@@ -50,16 +50,19 @@ message FileDiff {
 
 message AmendFileOp {
     FileResource resource;
-    
-}
-message CommitOp {
 }
 message CommitData {
+    oneof commit_info {
+        AddFileOp add_info;
+        RemoveFileOp remove_info;
+        AmendFileOp amend_info;
+    }
+}
+message CommitOp {
+   repeated CommitData data;
 }
 service FileService {
     rpc AddCommit(CommitData) returns (Empty) {}
 }
 ```
 
-change file (single diff)
-delete file (name/path of the file)
