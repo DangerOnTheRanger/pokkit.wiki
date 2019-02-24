@@ -20,6 +20,14 @@ service RepositoryService {
 }
 ```
 
+## List repositories by owner
+
+```
+service RepositoryService {
+    rpc ListRepositories(string owner) (repeated RepositoryResource) {}
+}
+```
+
 # Branch operations
 
 ## Creating a branch
@@ -40,6 +48,14 @@ service BranchService {
 ```
 service BranchService {
     rpc DeleteBranch(BranchResource) (Empty) {}
+}
+```
+
+## Listing branches
+
+```
+service BranchService {
+    rpc ListBranches(RepositoryResource) (repeated BranchResource) {}
 }
 ```
 
@@ -107,3 +123,19 @@ service FileService {
 }
 ```
 
+## Listing a directory
+
+```
+message Directory {
+    string name;
+}
+message DirectoryListing {
+    oneof entry {
+        Directory directory;
+        FileResource file;
+    }
+}
+service FileService {
+    rpc ListDirectory(string path) returns ()
+}
+```
