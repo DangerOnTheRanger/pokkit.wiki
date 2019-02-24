@@ -40,6 +40,7 @@ to never be collected by the janitor. Tags must be uniquely named among all bran
 message BranchResource {
     string name;
     bool immutable;
+    bool solo;
     RepositoryResource repository;
 }
 service BranchService {
