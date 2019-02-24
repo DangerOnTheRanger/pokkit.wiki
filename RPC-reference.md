@@ -100,15 +100,12 @@ message RemoveFileOp {
 message AmendFileOp {
     FileResource resource;
 }
-message CommitData {
+message CommitOp {
     oneof commit_info {
         AddFileOp add_info;
         RemoveFileOp remove_info;
         AmendFileOp amend_info;
     }
-}
-message CommitOp {
-   repeated CommitData data;
 }
 service FileService {
     rpc AddCommit(CommitOp) returns (Empty) {}
