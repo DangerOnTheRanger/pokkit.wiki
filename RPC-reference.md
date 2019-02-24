@@ -122,7 +122,7 @@ service FileService {
 
 ```
 message Directory {
-    string name;
+    repeated string path;
     LockStatus lock_status;
     DirectoryListing contents;
 }
@@ -133,7 +133,7 @@ message DirectoryListing {
     }
 }
 service FileService {
-    rpc ListDirectory(string path, bool recursive, bool fetch_contents) returns (repeated DirectoryListing) {}
+    rpc ListDirectory(repeated string path, bool recursive, bool fetch_contents) returns (repeated DirectoryListing) {}
 }
 ```
 
@@ -143,7 +143,8 @@ service FileService {
 
 ```
 service FileService {
-    rpc SetLockStatus(LockStatus status) returns (Empty) {}
+    rpc SetFileLockStatus(FileResource file, LockStatus status) returns (Empty) {}
+    rpc SetDirLockStatus(Directory dir, LockStatus status) returns (Empty) {}
 }
 ```
 
